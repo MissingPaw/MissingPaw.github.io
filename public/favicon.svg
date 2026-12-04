@@ -1,3 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
-  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="80">💪</text>
-</svg> 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="50" fill="#1e293b"/>
+  <circle cx="41" cy="57" r="18.5" fill="none" stroke="#f8fafc" stroke-width="8"/>
+  <path d="M 67.5 59.4 A 18.5 18.5 0 0 1 50.5 59.4" fill="none" stroke="#1e293b" stroke-width="13.5" stroke-linecap="butt"/>
+  <circle cx="59" cy="43" r="18.5" fill="none" stroke="#d4a562" stroke-width="8"/>
+  <path d="M 32.5 40.6 A 18.5 18.5 0 0 1 49.5 40.6" fill="none" stroke="#1e293b" stroke-width="13.5" stroke-linecap="butt"/>
+  <path d="M 30.39 41.85 A 18.5 18.5 0 0 1 51.61 41.85" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+</svg>
