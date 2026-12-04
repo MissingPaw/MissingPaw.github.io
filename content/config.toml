@@ -1,0 +1,48 @@
+[site]
+title = "Yangyang Zhang"
+description = ""
+favicon = "/favicon.svg"
+
+[author]
+name = "Yangyang Zhang"
+title = "Ph.D. Student"
+department = "School of Economics"
+institution = "Shanghai University of Finance and Economics"
+avatar = "/bio.jpg"
+
+[social]
+
+[features]
+enable_likes = false
+enable_one_page_mode = false
+
+[i18n]
+enabled = false
+locales = ["en"]
+default_locale = "en"
+mode = "fixed"
+fixed_locale = "en"
+persist = false
+switcher = false
+
+[i18n.labels]
+en = "English"
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Research"
+type = "page"
+target = "research"
+href = "/research"
+
+# Re-enable Teaching anytime by uncommenting below and adding courses in content/teaching.toml
+# [[navigation]]
+# title = "Teaching"
+# type = "page"
+# target = "teaching"
+# href = "/teaching"

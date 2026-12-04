@@ -1,0 +1,43 @@
+type = "about"
+title = "About"
+
+# Unified chronological timeline (most recent first)
+# kind can be "experience" or "education"
+[[profile.timeline]]
+period = "2022 – Present"
+kind = "education"
+title = "M.A.–Ph.D. Program in Economics"
+institution = "Shanghai University of Finance and Economics"
+
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "About"
+
+[[sections]]
+id = "featured_publications"
+type = "publications"
+title = "Publications"
+category = "publication"
+filter = "selected"
+limit = 3
+view_all_href = "/research#publications"
+
+[[sections]]
+id = "working_papers"
+type = "publications"
+title = "Working Papers"
+category = "working-paper"
+filter = "all"
+limit = 3
+view_all_href = "/research#working-papers"
+
+[[sections]]
+id = "work_in_progress"
+type = "publications"
+title = "Work in Progress"
+category = "work-in-progress"
+filter = "all"
+limit = 3
+view_all_href = "/research#work-in-progress"
