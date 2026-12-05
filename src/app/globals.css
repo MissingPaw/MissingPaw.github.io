@@ -166,6 +166,23 @@ html[data-locale^="zh"] {
 }
 
 
+html {
+  background: var(--background);
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--neutral-300) transparent;
+  }
+
+  html.dark {
+    scrollbar-color: var(--neutral-600) transparent;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -208,7 +225,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--neutral-100);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -221,14 +238,17 @@ body {
 }
 
 /* Dark mode scrollbar */
+.dark::-webkit-scrollbar-track,
 .dark ::-webkit-scrollbar-track {
-  background: var(--neutral-800);
+  background: transparent;
 }
 
+.dark::-webkit-scrollbar-thumb,
 .dark ::-webkit-scrollbar-thumb {
   background: var(--neutral-600);
 }
 
+.dark::-webkit-scrollbar-thumb:hover,
 .dark ::-webkit-scrollbar-thumb:hover {
   background: var(--neutral-500);
 }
