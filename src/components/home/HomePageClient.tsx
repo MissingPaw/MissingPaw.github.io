@@ -86,6 +86,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         key={section.id}
                         publications={section.publications || []}
                         title={section.title}
+                        category={section.category}
                         viewAllHref={section.view_all_href}
                         enableOnePageMode={data.enableOnePageMode}
                       />

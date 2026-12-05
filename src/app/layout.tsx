@@ -3,6 +3,7 @@ import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
+import { MotionProvider } from '@/components/ui/MotionProvider';
 import VisitorCounter from '@/components/ui/VisitorCounter';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
@@ -159,20 +160,22 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <ThemeProvider>
           <LocaleProvider config={runtimeI18n}>
-            <Navigation
-              items={config.navigation}
-              siteTitle={config.site.title}
-              enableOnePageMode={config.features.enable_one_page_mode}
-              i18n={runtimeI18n}
-              itemsByLocale={navigationByLocale}
-              siteTitleByLocale={siteTitleByLocale}
-            />
-            <main className="min-h-screen pt-24 lg:pt-[116px] pb-16">
-              {children}
-            </main>
-            {config.features.enable_visitor_counter && (
-              <VisitorCounter siteUrl={config.site.url} />
-            )}
+            <MotionProvider>
+              <Navigation
+                items={config.navigation}
+                siteTitle={config.site.title}
+                enableOnePageMode={config.features.enable_one_page_mode}
+                i18n={runtimeI18n}
+                itemsByLocale={navigationByLocale}
+                siteTitleByLocale={siteTitleByLocale}
+              />
+              <main className="min-h-screen pt-24 lg:pt-[116px] pb-16">
+                {children}
+              </main>
+              {config.features.enable_visitor_counter && (
+                <VisitorCounter siteUrl={config.site.url} />
+              )}
+            </MotionProvider>
           </LocaleProvider>
         </ThemeProvider>
       </body>

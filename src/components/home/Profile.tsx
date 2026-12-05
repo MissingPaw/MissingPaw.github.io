@@ -23,9 +23,9 @@ export default function Profile({ author, timeline }: ProfileProps) {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="lg:pb-6"
         >
             {/* Profile Image — keep original border radius */}

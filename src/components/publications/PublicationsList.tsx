@@ -18,6 +18,7 @@ import { PublicationPageConfig } from '@/types/page';
 import { cn } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from './FormattedBibTeXText';
+import { MAGIC_MOVE_SPRING, MAGIC_MOVE_TRANSITION, PILL_SPRING } from '@/lib/motion';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
@@ -113,7 +114,7 @@ export default function PublicationsList({ config, publications, embedded = fals
         }, 1800);
     };
 
-    const renderPaperCard = (pub: Publication, index: number) => {
+    const renderPaperCard = (pub: Publication) => {
         const venue = pub.journal || pub.conference;
         const showPdf = Boolean(
             pub.pdfUrl && (pub.category === 'publication' || pub.category === 'working-paper')
@@ -124,12 +125,20 @@ export default function PublicationsList({ config, publications, embedded = fals
         return (
             <motion.div
                 key={pub.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.06 * index }}
-                className="bg-neutral-100 dark:bg-neutral-800 px-7 py-6 rounded-[40px] transition-colors duration-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-700/80"
+                layout
+                layoutId={!embedded ? `research-card-${pub.id}` : undefined}
+                initial={{ opacity: 0, y: 12, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.985 }}
+                transition={MAGIC_MOVE_TRANSITION}
+                style={{ borderRadius: 40 }}
+                className="bg-neutral-100 dark:bg-neutral-800 px-7 py-6 transition-colors duration-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-700/80"
             >
-                <div className="flex flex-col md:flex-row gap-6">
+                <motion.div
+                    layout="position"
+                    transition={{ layout: MAGIC_MOVE_SPRING }}
+                    className="flex flex-col md:flex-row gap-6"
+                >
                     {pub.preview && (
                         <div className="w-full md:w-48 flex-shrink-0">
                             <div className="aspect-video md:aspect-[4/3] relative rounded-[24px] overflow-hidden bg-neutral-200/70 dark:bg-neutral-700">
@@ -328,18 +337,22 @@ export default function PublicationsList({ config, publications, embedded = fals
                             ) : null}
                         </AnimatePresence>
                     </div>
-                </div>
+                </motion.div>
             </motion.div>
         );
     };
 
+    const categoryPillLayoutId = embedded ? 'embedded-research-category-pill' : 'research-category-pill';
+    const yearPillLayoutId = embedded ? 'embedded-research-year-pill' : 'research-year-pill';
+
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-        >
-            <div className="mb-8">
+        <div>
+            <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-8"
+            >
                 <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-4`}>
                     {config.title}
                 </h1>
@@ -348,10 +361,15 @@ export default function PublicationsList({ config, publications, embedded = fals
                         {config.description}
                     </p>
                 )}
-            </div>
+            </motion.div>
 
             {/* Search, Category Tabs, and Year Filter Controls */}
-            <div className="mb-10">
+            <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.34, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-10"
+            >
                 <div className="flex flex-col sm:flex-row gap-3 mb-4">
                     <div className="relative flex-grow">
                         <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
@@ -379,31 +397,51 @@ export default function PublicationsList({ config, publications, embedded = fals
                     )}
                 </div>
 
-                {/* Category Filter Pills */}
-                <div className="flex flex-wrap gap-2">
+                {/* Category Filter Pills (Keynote-style sliding pill indicator) */}
+                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-neutral-100 dark:bg-neutral-800">
                     <button
                         onClick={() => setSelectedCategory('all')}
                         className={cn(
-                            'px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer',
+                            'relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer',
                             selectedCategory === 'all'
-                                ? 'bg-primary text-background'
-                                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 hover:text-primary'
+                                ? 'text-background'
+                                : 'text-neutral-600 dark:text-neutral-300 hover:text-primary'
                         )}
                     >
-                        {messages.common.all} ({publications.length})
+                        {selectedCategory === 'all' && (
+                            <motion.span
+                                layoutId={categoryPillLayoutId}
+                                transition={PILL_SPRING}
+                                className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                                aria-hidden="true"
+                            />
+                        )}
+                        <span className="relative z-10">
+                            {messages.common.all} ({publications.length})
+                        </span>
                     </button>
                     {CATEGORY_ORDER.filter(category => categoryCounts[category] > 0).map(category => (
                         <button
                             key={category}
                             onClick={() => setSelectedCategory(category)}
                             className={cn(
-                                'px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer',
+                                'relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer',
                                 selectedCategory === category
-                                    ? 'bg-primary text-background'
-                                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 hover:text-primary'
+                                    ? 'text-background'
+                                    : 'text-neutral-600 dark:text-neutral-300 hover:text-primary'
                             )}
                         >
-                            {categoryLabels[category]} ({categoryCounts[category]})
+                            {selectedCategory === category && (
+                                <motion.span
+                                    layoutId={categoryPillLayoutId}
+                                    transition={PILL_SPRING}
+                                    className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            <span className="relative z-10">
+                                {categoryLabels[category]} ({categoryCounts[category]})
+                            </span>
                         </button>
                     ))}
                 </div>
@@ -437,30 +475,46 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300 flex items-center">
                                             <CalendarIcon className="h-4 w-4 mr-1.5" /> {messages.publications.year}
                                         </label>
-                                        <div className="flex flex-wrap gap-2">
+                                        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white/80 dark:bg-neutral-900/60">
                                             <button
                                                 onClick={() => setSelectedYear('all')}
                                                 className={cn(
-                                                    'px-3.5 py-1 text-xs rounded-full transition-colors cursor-pointer',
+                                                    'relative px-3.5 py-1 text-xs rounded-full transition-colors cursor-pointer',
                                                     selectedYear === 'all'
-                                                        ? 'bg-accent text-white'
-                                                        : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70'
+                                                        ? 'text-white font-medium'
+                                                        : 'text-neutral-600 dark:text-neutral-300 hover:text-primary'
                                                 )}
                                             >
-                                                {messages.common.all}
+                                                {selectedYear === 'all' && (
+                                                    <motion.span
+                                                        layoutId={yearPillLayoutId}
+                                                        transition={PILL_SPRING}
+                                                        className="absolute inset-0 rounded-full bg-accent shadow-sm"
+                                                        aria-hidden="true"
+                                                    />
+                                                )}
+                                                <span className="relative z-10">{messages.common.all}</span>
                                             </button>
                                             {years.map(year => (
                                                 <button
                                                     key={year}
                                                     onClick={() => setSelectedYear(year)}
                                                     className={cn(
-                                                        'px-3.5 py-1 text-xs rounded-full tabular-nums transition-colors cursor-pointer',
+                                                        'relative px-3.5 py-1 text-xs rounded-full tabular-nums transition-colors cursor-pointer',
                                                         selectedYear === year
-                                                            ? 'bg-accent text-white'
-                                                            : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70'
+                                                            ? 'text-white font-medium'
+                                                            : 'text-neutral-600 dark:text-neutral-300 hover:text-primary'
                                                     )}
                                                 >
-                                                    {year}
+                                                    {selectedYear === year && (
+                                                        <motion.span
+                                                            layoutId={yearPillLayoutId}
+                                                            transition={PILL_SPRING}
+                                                            className="absolute inset-0 rounded-full bg-accent shadow-sm"
+                                                            aria-hidden="true"
+                                                        />
+                                                    )}
+                                                    <span className="relative z-10">{year}</span>
                                                 </button>
                                             ))}
                                         </div>
@@ -470,27 +524,53 @@ export default function PublicationsList({ config, publications, embedded = fals
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </div>
+            </motion.div>
 
-            {/* Grouped Research Sections */}
-            {groupedSections.length === 0 ? (
-                <div className="text-center py-12 text-neutral-500">
-                    {messages.publications.noResults}
-                </div>
-            ) : (
-                <div className="space-y-12">
-                    {groupedSections.map(section => (
-                        <section key={section.category} id={section.anchor} className="scroll-mt-32">
-                            <h2 className="text-2xl font-serif font-bold text-primary mb-5">
-                                {section.label}
-                            </h2>
-                            <div className="space-y-5">
-                                {section.items.map((pub, index) => renderPaperCard(pub, index))}
-                            </div>
-                        </section>
-                    ))}
-                </div>
-            )}
-        </motion.div>
+            {/* Grouped Research Sections with Magic Move layout transitions */}
+            <div className="relative flex flex-col gap-12">
+                <AnimatePresence mode="popLayout" initial={false}>
+                    {groupedSections.length === 0 ? (
+                        <motion.div
+                            key="empty-results"
+                            layout="position"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={MAGIC_MOVE_TRANSITION}
+                            className="text-center py-12 text-neutral-500"
+                        >
+                            {messages.publications.noResults}
+                        </motion.div>
+                    ) : (
+                        groupedSections.map(section => (
+                            <motion.section
+                                key={section.category}
+                                id={section.anchor}
+                                layout="position"
+                                initial={{ opacity: 0, y: 14 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10, scale: 0.985 }}
+                                transition={MAGIC_MOVE_TRANSITION}
+                                className="scroll-mt-32"
+                            >
+                                <motion.h2
+                                    layout="position"
+                                    layoutId={!embedded ? `research-section-title-${section.category}` : undefined}
+                                    transition={MAGIC_MOVE_TRANSITION}
+                                    className="text-2xl font-serif font-bold text-primary mb-5"
+                                >
+                                    {section.label}
+                                </motion.h2>
+                                <div className="flex flex-col gap-5">
+                                    <AnimatePresence mode="popLayout" initial={false}>
+                                        {section.items.map(pub => renderPaperCard(pub))}
+                                    </AnimatePresence>
+                                </div>
+                            </motion.section>
+                        ))
+                    )}
+                </AnimatePresence>
+            </div>
+        </div>
     );
 }
