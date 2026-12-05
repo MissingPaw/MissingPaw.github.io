@@ -2,6 +2,7 @@
 title = "Yangyang Zhang"
 description = ""
 favicon = "/favicon.svg"
+url = "https://missingpaw.github.io"
 
 [author]
 name = "Yangyang Zhang"
@@ -15,6 +16,7 @@ avatar = "/bio.jpg"
 [features]
 enable_likes = false
 enable_one_page_mode = false
+enable_visitor_counter = true
 
 [i18n]
 enabled = false

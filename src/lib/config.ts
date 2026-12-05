@@ -8,6 +8,7 @@ export interface SiteConfig {
     title: string;
     description: string;
     favicon: string;
+    url?: string;
     last_updated?: string;
   };
   author: {
@@ -31,6 +32,7 @@ export interface SiteConfig {
   features: {
     enable_likes: boolean;
     enable_one_page_mode?: boolean;
+    enable_visitor_counter?: boolean;
   };
   navigation: Array<{
     title: string;

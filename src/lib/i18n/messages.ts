@@ -55,6 +55,12 @@ export interface LocaleMessages {
     lastUpdated: string;
     builtWithPrism: string;
   };
+  visitorCounter: {
+    visitor: string;
+    visitors: string;
+    views: string;
+    ariaLabel: string;
+  };
 }
 
 const en: LocaleMessages = {
@@ -114,6 +120,12 @@ const en: LocaleMessages = {
     lastUpdated: 'Last updated',
     builtWithPrism: 'Built with PRISM',
   },
+  visitorCounter: {
+    visitor: 'visitor',
+    visitors: 'visitors',
+    views: 'views',
+    ariaLabel: 'Total unique visitors',
+  },
 };
 
 const zh: LocaleMessages = {
@@ -172,6 +184,12 @@ const zh: LocaleMessages = {
   footer: {
     lastUpdated: '最近更新',
     builtWithPrism: '由 PRISM 构建',
+  },
+  visitorCounter: {
+    visitor: '位访客',
+    visitors: '位访客',
+    views: '次浏览',
+    ariaLabel: '累计独立访客数',
   },
 };
 

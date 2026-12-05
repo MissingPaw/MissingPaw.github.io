@@ -3,6 +3,7 @@ import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
+import VisitorCounter from '@/components/ui/VisitorCounter';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
@@ -169,6 +170,9 @@ export default function RootLayout({
             <main className="min-h-screen pt-24 lg:pt-[116px] pb-16">
               {children}
             </main>
+            {config.features.enable_visitor_counter && (
+              <VisitorCounter siteUrl={config.site.url} />
+            )}
           </LocaleProvider>
         </ThemeProvider>
       </body>
