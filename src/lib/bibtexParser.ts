@@ -135,20 +135,19 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       // Optional fields
       journal: cleanBibTeXString(tags.journal) || undefined,
       conference: cleanBibTeXString(tags.booktitle) || undefined,
-      volume: tags.volume,
-      issue: tags.number,
-      pages: tags.pages,
-      doi: tags.doi,
-      url: tags.url,
+      volume: cleanBibTeXString(tags.volume) || undefined,
+      issue: cleanBibTeXString(tags.number) || undefined,
+      pages: cleanBibTeXString(tags.pages) || undefined,
+      doi: normalizeDoi(tags.doi),
+      url: cleanBibTeXString(tags.url) || undefined,
       pdfUrl,
       code: tags.code,
       abstract: cleanBibTeXString(tags.abstract) || undefined,
-      description: cleanBibTeXString(tags.description || tags.note) || undefined,
       selected,
       preview,
 
-      // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'category', 'status', 'pdf']),
+      // Store original BibTeX (excluding custom fields and abstract)
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'category', 'status', 'pdf', 'abstract']),
     };
 
     // Clean up undefined fields
@@ -291,6 +290,16 @@ function cleanBibTeXString(str?: string): string {
   return parseBibTeXInline(str).plainText;
 }
 
+function normalizeDoi(str?: string): string | undefined {
+  const cleaned = cleanBibTeXString(str).trim();
+  if (!cleaned) return undefined;
+
+  return cleaned
+    .replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
+    .replace(/^doi:\s*/i, '')
+    .trim() || undefined;
+}
+
 function detectResearchArea(title: string, keywords: string[]): ResearchArea {
   const text = (title + ' ' + keywords.join(' ')).toLowerCase();
 
@@ -329,6 +338,11 @@ function reconstructBibTeX(entry: { entryType: string; citationKey: string; entr
       // Clean author field by removing # and * symbols
       if (key.toLowerCase() === 'author') {
         cleanValue = value.replace(/[#*]/g, '');
+      }
+
+      // Normalize DOI to canonical identifier without URL prefix
+      if (key.toLowerCase() === 'doi') {
+        cleanValue = normalizeDoi(value) || value;
       }
 
       bibtex += `  ${key} = {${cleanValue}},\n`;

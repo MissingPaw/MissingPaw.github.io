@@ -54,7 +54,6 @@ export interface Publication {
   preview?: string;
   summary?: string;
   researchArea: ResearchArea;
-  description?: string;
 }
 
 export type PublicationType =

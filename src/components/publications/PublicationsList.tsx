@@ -11,11 +11,12 @@ import {
     ClipboardDocumentIcon,
     DocumentTextIcon,
     ArrowDownTrayIcon,
+    ArrowTopRightOnSquareIcon,
     CheckIcon,
 } from '@heroicons/react/24/outline';
 import { Publication, ResearchCategory } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
-import { cn } from '@/lib/utils';
+import { cn, formatPublicationCitation, getDoiHref } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from './FormattedBibTeXText';
 import { MAGIC_MOVE_SPRING, MAGIC_MOVE_TRANSITION, PILL_SPRING } from '@/lib/motion';
@@ -59,6 +60,7 @@ export default function PublicationsList({ config, publications, embedded = fals
         const uniqueYears = Array.from(new Set(publications.map(p => p.year).filter(y => y > 0)));
         return uniqueYears.sort((a, b) => b - a);
     }, [publications]);
+    const showYearFilter = years.length > 1;
 
     // Total counts per category (for pill labels)
     const categoryCounts = useMemo(() => {
@@ -84,7 +86,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                 pub.journal?.toLowerCase().includes(query) ||
                 pub.conference?.toLowerCase().includes(query) ||
                 pub.statusNote?.toLowerCase().includes(query) ||
-                pub.description?.toLowerCase().includes(query);
+                pub.abstract?.toLowerCase().includes(query) ||
+                pub.keywords?.some(keyword => keyword.toLowerCase().includes(query));
 
             const matchesCategory = selectedCategory === 'all' || pub.category === selectedCategory;
             const matchesYear = selectedYear === 'all' || pub.year === selectedYear;
@@ -116,8 +119,14 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     const renderPaperCard = (pub: Publication) => {
         const venue = pub.journal || pub.conference;
+        const citationText = formatPublicationCitation(pub);
         const showPdf = Boolean(
             pub.pdfUrl && (pub.category === 'publication' || pub.category === 'working-paper')
+        );
+        const doiHref = getDoiHref(pub.doi);
+        const hasMeta = Boolean(citationText || pub.statusNote);
+        const hasActions = Boolean(
+            showPdf || doiHref || pub.code || pub.abstract || (pub.bibtex && pub.category !== 'work-in-progress')
         );
         const isLocalPdf = Boolean(pub.pdfUrl?.startsWith('/'));
         const pdfFilename = `${pub.title.replace(/[\\/:*?"<>|]/g, '').trim()}.pdf`;
@@ -156,7 +165,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                         <h3 className={`${embedded ? 'text-lg' : 'text-xl'} font-semibold text-primary mb-2 leading-tight`}>
                             <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
                         </h3>
-                        <p className={`${embedded ? 'text-sm' : 'text-base'} text-neutral-600 dark:text-neutral-400 mb-2`}>
+                        <p className={`${embedded ? 'text-sm' : 'text-base'} text-neutral-600 dark:text-neutral-400 ${hasMeta ? 'mb-2' : hasActions ? 'mb-3.5' : ''}`}>
                             {pub.authors.map((author, idx) => (
                                 <span key={idx}>
                                     <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${author.isCoAuthor ? `underline underline-offset-4 ${author.isHighlighted ? 'decoration-accent' : 'decoration-neutral-400'}` : ''}`}>
@@ -170,16 +179,11 @@ export default function PublicationsList({ config, publications, embedded = fals
                             ))}
                         </p>
 
-                        {(venue || pub.statusNote || pub.year > 0) && (
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm mb-3">
-                                {venue && (
-                                    <span className="font-medium text-neutral-800 dark:text-neutral-200">
-                                        {venue}{pub.year > 0 ? `, ${pub.year}` : ''}
-                                    </span>
-                                )}
-                                {!venue && pub.year > 0 && (
-                                    <span className="font-medium text-neutral-600 dark:text-neutral-300 tabular-nums">
-                                        {pub.year}
+                        {hasMeta && (
+                            <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm ${hasActions ? 'mb-4' : ''}`}>
+                                {citationText && (
+                                    <span className={venue ? 'font-medium text-neutral-800 dark:text-neutral-200' : 'font-medium text-neutral-600 dark:text-neutral-300 tabular-nums'}>
+                                        {citationText}
                                     </span>
                                 )}
                                 {pub.statusNote && (
@@ -190,13 +194,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                             </div>
                         )}
 
-                        {pub.description && (
-                            <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-4 leading-relaxed text-justify hyphens-auto">
-                                {pub.description}
-                            </p>
-                        )}
-
-                        {(showPdf || pub.doi || pub.code || pub.abstract || (pub.bibtex && pub.category !== 'work-in-progress')) && (
+                        {hasActions && (
                             <div className="flex flex-wrap gap-2 mt-auto">
                                 {showPdf && pub.pdfUrl && (
                                     <a
@@ -210,13 +208,14 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         {messages.publications.pdf}
                                     </a>
                                 )}
-                                {pub.doi && (
+                                {doiHref && (
                                     <a
-                                        href={`https://doi.org/${pub.doi}`}
+                                        href={doiHref}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white transition-colors"
                                     >
+                                        <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1.5" />
                                         DOI
                                     </a>
                                 )}
@@ -381,7 +380,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                             className="w-full pl-11 pr-5 py-2.5 rounded-full bg-neutral-100 dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors duration-200"
                         />
                     </div>
-                    {years.length > 0 && (
+                    {showYearFilter && (
                         <button
                             onClick={() => setShowFilters(!showFilters)}
                             className={cn(
@@ -447,7 +446,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                 </div>
 
                 <AnimatePresence initial={false}>
-                    {showFilters && years.length > 0 && (
+                    {showFilters && showYearFilter && (
                         <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{
