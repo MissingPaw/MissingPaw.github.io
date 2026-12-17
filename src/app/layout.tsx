@@ -122,6 +122,8 @@ export default function RootLayout({
 }>) {
   const config = getConfig();
   const runtimeI18n = getRuntimeI18nConfig(config.i18n);
+  const showVisitorCounter = config.features.enable_visitor_counter ||
+    (process.env.NODE_ENV === 'development' && process.env.SHOW_LEGACY_VISITOR_COUNT === 'true');
   const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
 
   const {
@@ -173,7 +175,7 @@ export default function RootLayout({
               <main className="min-h-screen pt-24 lg:pt-[116px] pb-16">
                 {children}
               </main>
-              {config.features.enable_visitor_counter && (
+              {showVisitorCounter && (
                 <VisitorCounter siteUrl={config.site.url} />
               )}
               <GoogleAnalytics measurementId={config.analytics?.google_analytics_id} />

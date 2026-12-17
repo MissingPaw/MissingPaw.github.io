@@ -40,7 +40,7 @@ export default function SelectedPublications({
                     layout={enableCrossPageMagicMove ? 'position' : undefined}
                     layoutId={enableCrossPageMagicMove && category ? `research-section-title-${category}` : undefined}
                     transition={MAGIC_MOVE_TRANSITION}
-                    className="text-2xl font-serif font-bold text-primary"
+                    className="research-heading" data-category={category}
                 >
                     {resolvedTitle}
                 </motion.h2>
@@ -52,7 +52,7 @@ export default function SelectedPublications({
                     <Link
                         href={resolvedHref}
                         prefetch={true}
-                        className="editorial-link text-sm font-medium"
+                        className="view-all text-sm font-medium"
                     >
                         {messages.home.viewAll} →
                     </Link>

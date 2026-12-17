@@ -380,7 +380,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                             placeholder={messages.publications.searchPlaceholder}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-11 pr-5 py-2.5 rounded-md border border-neutral-300 bg-background focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors duration-200"
+                            className="w-full pl-11 pr-5 py-2.5 rounded-[40px] border border-neutral-300 bg-background research-search transition-colors duration-200"
                         />
                     </div>
                     {showYearFilter && (
@@ -559,7 +559,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     layout="position"
                                     layoutId={!embedded ? `research-section-title-${section.category}` : undefined}
                                     transition={MAGIC_MOVE_TRANSITION}
-                                    className="text-2xl font-serif font-bold text-primary mb-5"
+                                    className="research-heading mb-5" data-category={section.category}
                                 >
                                     {section.label}
                                 </motion.h2>

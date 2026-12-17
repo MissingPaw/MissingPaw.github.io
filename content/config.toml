@@ -16,9 +16,10 @@ avatar = "/bio.jpg"
 [features]
 enable_likes = false
 enable_one_page_mode = false
-enable_visitor_counter = true
+enable_visitor_counter = false
 
 [analytics]
+# Google Analytics 4 Measurement ID (e.g., "G-XXXXXXXXXX")
 google_analytics_id = "G-E674NMJ2DY"
 
 [i18n]

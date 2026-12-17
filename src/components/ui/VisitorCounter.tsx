@@ -233,6 +233,8 @@ export default function VisitorCounter({ siteUrl }: VisitorCounterProps) {
   const messages = useMessages();
 
   useEffect(() => {
+    // The local reference counter must never record a new visit.
+    if (process.env.NODE_ENV === 'development' && !isLocalHostname(window.location.hostname)) return;
     let active = true;
 
     loadVisitorStats(siteUrl).then((result) => {

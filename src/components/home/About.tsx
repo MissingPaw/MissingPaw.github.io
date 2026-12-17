@@ -1,5 +1,6 @@
 'use client';
 
+import AgingChart from './AgingChart';
 import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
@@ -16,6 +17,7 @@ export default function About({ content, title, showResearchTopics }: AboutProps
 
     return (
         <motion.section
+            className={showResearchTopics ? "home-intro" : undefined}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
@@ -55,12 +57,12 @@ export default function About({ content, title, showResearchTopics }: AboutProps
                 <ul className="research-topics" role="list" aria-label={messages.profile.researchInterests}>
                     {(['aging', 'banking', 'macro'] as const).map((topic, i) => (
                         <li key={topic} className="research-topic" data-topic={topic}>
-                            <span className="research-topic-dot" aria-hidden="true" />
                             {messages.home.researchTopics[i]}
                         </li>
                     ))}
                 </ul>
             )}
+            {showResearchTopics && <AgingChart />}
         </motion.section>
     );
 }
