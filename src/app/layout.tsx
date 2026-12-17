@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { MotionProvider } from '@/components/ui/MotionProvider';
 import VisitorCounter from '@/components/ui/VisitorCounter';
+import GoogleAnalytics from '@/components/ui/GoogleAnalytics';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
@@ -175,6 +176,7 @@ export default function RootLayout({
               {config.features.enable_visitor_counter && (
                 <VisitorCounter siteUrl={config.site.url} />
               )}
+              <GoogleAnalytics measurementId={config.analytics?.google_analytics_id} />
             </MotionProvider>
           </LocaleProvider>
         </ThemeProvider>

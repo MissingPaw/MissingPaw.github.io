@@ -18,6 +18,9 @@ enable_likes = false
 enable_one_page_mode = false
 enable_visitor_counter = true
 
+[analytics]
+google_analytics_id = "G-E674NMJ2DY"
+
 [i18n]
 enabled = false
 locales = ["en"]
