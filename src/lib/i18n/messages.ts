@@ -31,6 +31,7 @@ export interface LocaleMessages {
   };
   home: {
     about: string;
+    researchTopics: [string, string, string];
     news: string;
     selectedPublications: string;
     viewAll: string;
@@ -96,6 +97,7 @@ const en: LocaleMessages = {
   },
   home: {
     about: 'About',
+    researchTopics: ['Population aging', 'Banking', 'Macro-finance'],
     news: 'News',
     selectedPublications: 'Selected Publications',
     viewAll: 'View All',
@@ -161,6 +163,7 @@ const zh: LocaleMessages = {
   },
   home: {
     about: '关于我',
+    researchTopics: ['人口老龄化', '银行', '宏观金融'],
     news: '动态',
     selectedPublications: '精选论文',
     viewAll: '查看全部',

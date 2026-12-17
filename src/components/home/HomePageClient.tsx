@@ -76,6 +76,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                     return (
                       <About
                         key={section.id}
+                        showResearchTopics={page.id === 'about' && section.id === 'about'}
                         content={section.content || ''}
                         title={section.title}
                       />

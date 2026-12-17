@@ -7,9 +7,10 @@ import { useMessages } from '@/lib/i18n/useMessages';
 interface AboutProps {
     content: string;
     title?: string;
+    showResearchTopics?: boolean;
 }
 
-export default function About({ content, title }: AboutProps) {
+export default function About({ content, title, showResearchTopics }: AboutProps) {
     const messages = useMessages();
     const resolvedTitle = title || messages.home.about;
 
@@ -50,6 +51,16 @@ export default function About({ content, title }: AboutProps) {
                     {content}
                 </ReactMarkdown>
             </div>
+            {showResearchTopics && (
+                <ul className="research-topics" role="list" aria-label={messages.profile.researchInterests}>
+                    {(['aging', 'banking', 'macro'] as const).map((topic, i) => (
+                        <li key={topic} className="research-topic" data-topic={topic}>
+                            <span className="research-topic-dot" aria-hidden="true" />
+                            {messages.home.researchTopics[i]}
+                        </li>
+                    ))}
+                </ul>
+            )}
         </motion.section>
     );
 }

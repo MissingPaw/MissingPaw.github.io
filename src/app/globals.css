@@ -427,3 +427,37 @@ body {
   border-inline-start: 2px solid var(--paper-rule);
   background: var(--paper-inset);
 }
+
+/* Research topic colors stay out of navigation and publication controls. */
+.research-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .6rem;
+  margin-block-start: 1.2rem;
+}
+.research-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border: 1px solid color-mix(in srgb, var(--topic-color) 30%, var(--background));
+  border-radius: .28rem;
+  background: color-mix(in srgb, var(--topic-color) 9%, var(--background));
+  padding: .25rem .55rem;
+  color: var(--foreground);
+  font-size: .81rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.research-topic-dot {
+  flex: none;
+  width: .46rem;
+  height: .46rem;
+  border-radius: 50%;
+  background: var(--topic-color);
+}
+.research-topic[data-topic="aging"] { --topic-color: #a94f38; }
+.research-topic[data-topic="banking"] { --topic-color: #53725c; }
+.research-topic[data-topic="macro"] { --topic-color: #496f8e; }
+.dark .research-topic[data-topic="aging"] { --topic-color: #e39980; }
+.dark .research-topic[data-topic="banking"] { --topic-color: #9bbba3; }
+.dark .research-topic[data-topic="macro"] { --topic-color: #a0bad8; }
