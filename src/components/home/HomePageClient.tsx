@@ -56,9 +56,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 lg:pt-0 bg-background">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
-        <div className="lg:col-span-1">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-2 lg:pt-0">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-8 lg:gap-16">
+        <div className="min-w-0">
           <div className="lg:sticky lg:top-[116px]">
             <Profile
               author={data.author}
@@ -67,7 +67,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           </div>
         </div>
 
-        <div className="lg:col-span-2 space-y-10 pb-8">
+        <div className="min-w-0 space-y-10 pb-8">
           {data.pagesToShow.map((page) => (
             <section key={page.id} id={page.id} className="scroll-mt-32 space-y-10">
               {page.type === 'about' && page.sections.map((section: SectionConfig) => {

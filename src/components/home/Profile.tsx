@@ -26,10 +26,10 @@ export default function Profile({ author, timeline }: ProfileProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:pb-6"
+            className="academic-profile lg:pb-6"
         >
-            {/* Profile Image — keep original border radius */}
-            <div className="w-48 h-48 xl:w-52 xl:h-52 mx-auto mb-5 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-[1.03]">
+            {/* Existing author portrait */}
+            <div className="academic-portrait">
                 <Image
                     src={author.avatar}
                     alt={author.name}
@@ -41,8 +41,8 @@ export default function Profile({ author, timeline }: ProfileProps) {
             </div>
 
             {/* Name and Title */}
-            <div className="text-center mb-5">
-                <h1 className="text-2xl xl:text-3xl font-serif font-bold text-primary mb-1">
+            <div className="academic-identity">
+                <h1 className="academic-name">
                     {author.name}
                 </h1>
                 <p className="text-base text-accent font-medium mb-1">
@@ -60,7 +60,7 @@ export default function Profile({ author, timeline }: ProfileProps) {
 
             {/* Unified Chronological Education & Experience Timeline */}
             {hasTimeline && (
-                <div className="bg-neutral-100 dark:bg-neutral-800 rounded-[40px] px-6 py-5">
+                <div className="academic-timeline">
                     <h3 className="text-sm font-semibold tracking-wide text-primary mb-3.5">
                         {messages.profile.educationAndExperience}
                     </h3>
@@ -84,11 +84,11 @@ export default function Profile({ author, timeline }: ProfileProps) {
                                         aria-hidden="true"
                                     />
                                     <div className="flex items-baseline justify-between gap-2">
-                                        <span className="text-[11px] font-medium text-neutral-400 dark:text-neutral-500 tabular-nums">
+                                        <span className="text-[11px] font-medium text-neutral-600 tabular-nums">
                                             {item.period}
                                         </span>
                                         {item.kind && (
-                                            <span className="text-[10px] text-neutral-400/90 dark:text-neutral-500 capitalize flex-shrink-0">
+                                            <span className="text-[10px] text-neutral-600 capitalize flex-shrink-0">
                                                 {item.kind}
                                             </span>
                                         )}

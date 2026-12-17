@@ -52,13 +52,13 @@ export default function SelectedPublications({
                     <Link
                         href={resolvedHref}
                         prefetch={true}
-                        className="text-accent hover:text-accent-dark text-sm font-medium transition-colors duration-200 px-3 py-1 rounded-full hover:bg-accent/10"
+                        className="editorial-link text-sm font-medium"
                     >
                         {messages.home.viewAll} →
                     </Link>
                 </motion.div>
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="publication-list" role="list">
                 {publications.map((pub) => {
                     const venue = pub.journal || pub.conference;
                     const citationText = formatPublicationCitation(pub);
@@ -77,14 +77,14 @@ export default function SelectedPublications({
                             layout={enableCrossPageMagicMove}
                             layoutId={enableCrossPageMagicMove ? `research-card-${pub.id}` : undefined}
                             transition={MAGIC_MOVE_TRANSITION}
-                            style={{ borderRadius: 40 }}
-                            className="bg-neutral-100 dark:bg-neutral-800 px-7 py-6 transition-colors duration-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-700/80"
+                            role="listitem"
+                            className="publication-row"
                         >
                             <motion.div
                                 layout={enableCrossPageMagicMove ? 'position' : undefined}
                                 transition={{ layout: MAGIC_MOVE_SPRING }}
                             >
-                                <h3 className="font-semibold text-primary mb-2 leading-tight">
+                                <h3 className="publication-title mb-2">
                                     <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
                                 </h3>
                                 <p className={`text-sm text-neutral-600 dark:text-neutral-400 ${hasMeta ? 'mb-1.5' : hasActions ? 'mb-3.5' : ''}`}>
@@ -108,21 +108,21 @@ export default function SelectedPublications({
                                             </span>
                                         )}
                                         {pub.statusNote && (
-                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/12 text-accent-dark dark:text-accent">
+                                            <span className="publication-status">
                                                 {pub.statusNote}
                                             </span>
                                         )}
                                     </div>
                                 )}
                                 {hasActions && (
-                                    <div className="flex flex-wrap gap-2">
+                                    <div className="publication-actions">
                                         {showPdf && pub.pdfUrl && (
                                             <a
                                                 href={pub.pdfUrl}
                                                 download={isLocalPdf ? pdfFilename : undefined}
                                                 target={isLocalPdf ? undefined : '_blank'}
                                                 rel={isLocalPdf ? undefined : 'noopener noreferrer'}
-                                                className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white transition-colors"
+                                                className="publication-action"
                                             >
                                                 <ArrowDownTrayIcon className="h-3 w-3 mr-1.5" />
                                                 {messages.publications.pdf}
@@ -133,7 +133,7 @@ export default function SelectedPublications({
                                                 href={doiHref}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white transition-colors"
+                                                className="publication-action"
                                             >
                                                 <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1.5" />
                                                 DOI

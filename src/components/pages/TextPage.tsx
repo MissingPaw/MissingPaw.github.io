@@ -24,7 +24,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                     {config.description}
                 </p>
             )}
-            <div className="text-neutral-700 dark:text-neutral-600 leading-relaxed">
+            <div className="academic-prose">
                 <ReactMarkdown
                     components={{
                         h1: ({ children }) => <h1 className="text-3xl font-serif font-bold text-primary mt-8 mb-4">{children}</h1>,
@@ -39,7 +39,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                                 {...props}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-accent font-medium transition-colors duration-200 px-1.5 -mx-1.5 rounded-full hover:bg-accent/10"
+                                className="editorial-link"
                             />
                         ),
                         blockquote: ({ children }) => (

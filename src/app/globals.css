@@ -7,28 +7,28 @@
 :root,
 .light {
   /* Light theme colors */
-  --background: #fefffe;
-  --foreground: #0f172a;
+  --background: #faf8f2;
+  --foreground: #1e252a;
   
-  /* Brand colors - Deep Navy & Gold */
-  --primary: #1e293b;
-  --primary-light: #334155;
-  --primary-dark: #0f172a;
-  --accent: #d4a562;
-  --accent-light: #e4b976;
-  --accent-dark: #b8914d;
+  /* Editorial paper and ink */
+  --primary: #222b31;
+  --primary-light: #35424a;
+  --primary-dark: #1e252a;
+  --accent: #315571;
+  --accent-light: #3e6583;
+  --accent-dark: #25465f;
   
   /* Neutral colors */
-  --neutral-50: #f8fafc;
-  --neutral-100: #f1f5f9;
-  --neutral-200: #e2e8f0;
-  --neutral-300: #cbd5e1;
-  --neutral-400: #94a3b8;
-  --neutral-500: #64748b;
-  --neutral-600: #475569;
-  --neutral-700: #334155;
-  --neutral-800: #1e293b;
-  --neutral-900: #0f172a;
+  --neutral-50: #f6f3ec;
+  --neutral-100: #f0ede5;
+  --neutral-200: #e4dfd5;
+  --neutral-300: #ccc5b7;
+  --neutral-400: #838074;
+  --neutral-500: #62645d;
+  --neutral-600: #505955;
+  --neutral-700: #35424a;
+  --neutral-800: #222b31;
+  --neutral-900: #1e252a;
   
   /* Semantic colors */
   --success: #10b981;
@@ -143,9 +143,9 @@ html[data-locale^="zh"] {
   --primary: #f8fafc;
   --primary-light: #e2e8f0;
   --primary-dark: #cbd5e1;
-  --accent: #e4b976;
-  --accent-light: #f0c674;
-  --accent-dark: #d4a562;
+  --accent: #a8c8e0;
+  --accent-light: #c0def0;
+  --accent-dark: #93b7d3;
   
   /* Dark mode glass effect */
   --glass-bg: rgba(15, 23, 42, 0.8);
@@ -332,4 +332,98 @@ body {
     color-mix(in srgb, var(--background) 14%, transparent) 84%,
     transparent 100%
   );
+}
+
+
+/* The public academic site uses original tokens and components. */
+:root {
+  --paper-rule: #dcd6ca;
+  --paper-inset: #f1eee6;
+  --paper-muted: #505955;
+}
+.dark {
+  --paper-rule: #3e4b58;
+  --paper-inset: #172233;
+  --paper-muted: #cbd5e1;
+}
+
+.editorial-link,
+.publication-action {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.editorial-link:hover,
+.publication-action:hover {
+  text-decoration-thickness: 2px;
+}
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.academic-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(.9rem, 4vw, 2rem);
+  row-gap: 1.15rem;
+}
+.academic-portrait {
+  width: clamp(4.6rem, 22vw, 7.25rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--paper-rule);
+  border-radius: .25rem;
+}
+.academic-identity { min-width: 0; }
+.academic-name {
+  margin-bottom: .25rem;
+  color: var(--primary);
+  font: 600 clamp(1.7rem, 6vw, 2.5rem)/1.05 var(--font-serif);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.academic-timeline {
+  grid-column: 1 / -1;
+  border-block-start: 1px solid var(--paper-rule);
+  padding-block-start: 1rem;
+}
+@media (min-width: 64rem) {
+  .academic-profile { display: block; }
+  .academic-portrait { width: min(100%, 11rem); margin-bottom: 1.35rem; }
+  .academic-identity { margin-bottom: 1.4rem; }
+}
+.academic-prose {
+  max-width: 68ch;
+  color: var(--foreground);
+  font: 400 clamp(1.04rem, 1.7vw, 1.16rem)/1.72 var(--font-serif);
+  overflow-wrap: break-word;
+}
+.academic-prose p { text-wrap: pretty; }
+.publication-list { border-block-start: 1px solid var(--paper-rule); }
+.publication-row {
+  position: relative;
+  border-block-end: 1px solid var(--paper-rule);
+  padding-block: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.publication-title {
+  color: var(--primary);
+  font: 600 clamp(1.12rem, 2vw, 1.36rem)/1.28 var(--font-serif);
+  text-wrap: pretty;
+}
+.publication-status { color: var(--paper-muted); font-size: .8rem; }
+.publication-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
+.publication-action {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  font-size: .85rem;
+  font-weight: 550;
+}
+.publication-action-active { color: var(--foreground); font-weight: 700; }
+.paper-inset {
+  border-inline-start: 2px solid var(--paper-rule);
+  background: var(--paper-inset);
 }

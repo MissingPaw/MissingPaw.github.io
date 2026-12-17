@@ -140,8 +140,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.985 }}
                 transition={MAGIC_MOVE_TRANSITION}
-                style={{ borderRadius: 40 }}
-                className="bg-neutral-100 dark:bg-neutral-800 px-7 py-6 transition-colors duration-200 hover:bg-neutral-200/60 dark:hover:bg-neutral-700/80"
+                role="listitem"
+                className="publication-row"
             >
                 <motion.div
                     layout="position"
@@ -149,8 +149,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                     className="flex flex-col md:flex-row gap-6"
                 >
                     {pub.preview && (
-                        <div className="w-full md:w-48 flex-shrink-0">
-                            <div className="aspect-video md:aspect-[4/3] relative rounded-[24px] overflow-hidden bg-neutral-200/70 dark:bg-neutral-700">
+                        <div className="w-32 max-w-full md:w-40 flex-shrink-0">
+                            <div className="aspect-video md:aspect-[4/3] relative rounded-sm overflow-hidden bg-neutral-200/70 dark:bg-neutral-700">
                                 <Image
                                     src={`/papers/${pub.preview}`}
                                     alt={pub.title}
@@ -162,7 +162,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                         </div>
                     )}
                     <div className="flex-grow">
-                        <h3 className={`${embedded ? 'text-lg' : 'text-xl'} font-semibold text-primary mb-2 leading-tight`}>
+                        <h3 className={`publication-title mb-2`}>
                             <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
                         </h3>
                         <p className={`${embedded ? 'text-sm' : 'text-base'} text-neutral-600 dark:text-neutral-400 ${hasMeta ? 'mb-2' : hasActions ? 'mb-3.5' : ''}`}>
@@ -187,7 +187,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     </span>
                                 )}
                                 {pub.statusNote && (
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent/12 text-accent-dark dark:text-accent">
+                                    <span className="publication-status">
                                         {pub.statusNote}
                                     </span>
                                 )}
@@ -195,14 +195,14 @@ export default function PublicationsList({ config, publications, embedded = fals
                         )}
 
                         {hasActions && (
-                            <div className="flex flex-wrap gap-2 mt-auto">
+                            <div className="publication-actions">
                                 {showPdf && pub.pdfUrl && (
                                     <a
                                         href={pub.pdfUrl}
                                         download={isLocalPdf ? pdfFilename : undefined}
                                         target={isLocalPdf ? undefined : '_blank'}
                                         rel={isLocalPdf ? undefined : 'noopener noreferrer'}
-                                        className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white transition-colors"
+                                        className="publication-action"
                                     >
                                         <ArrowDownTrayIcon className="h-3 w-3 mr-1.5" />
                                         {messages.publications.pdf}
@@ -213,7 +213,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         href={doiHref}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white transition-colors"
+                                        className="publication-action"
                                     >
                                         <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1.5" />
                                         DOI
@@ -224,19 +224,20 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         href={pub.code}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white transition-colors"
+                                        className="publication-action"
                                     >
                                         {messages.publications.code}
                                     </a>
                                 )}
                                 {pub.abstract && (
                                     <button
+                                        aria-expanded={expandedAbstractId === pub.id}
                                         onClick={() => setExpandedAbstractId(expandedAbstractId === pub.id ? null : pub.id)}
                                         className={cn(
-                                            'inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer',
+                                            'publication-action cursor-pointer',
                                             expandedAbstractId === pub.id
-                                                ? 'bg-accent text-white'
-                                                : 'bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white'
+                                                ? 'publication-action-active'
+                                                : ''
                                         )}
                                     >
                                         <DocumentTextIcon className="h-3 w-3 mr-1.5" />
@@ -245,12 +246,13 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 )}
                                 {pub.bibtex && pub.category !== 'work-in-progress' && (
                                     <button
+                                        aria-expanded={expandedBibtexId === pub.id}
                                         onClick={() => setExpandedBibtexId(expandedBibtexId === pub.id ? null : pub.id)}
                                         className={cn(
-                                            'inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer',
+                                            'publication-action cursor-pointer',
                                             expandedBibtexId === pub.id
-                                                ? 'bg-accent text-white'
-                                                : 'bg-white dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-200 hover:bg-accent hover:text-white'
+                                                ? 'publication-action-active'
+                                                : ''
                                         )}
                                     >
                                         <BookOpenIcon className="h-3 w-3 mr-1.5" />
@@ -284,8 +286,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     className="overflow-hidden"
                                 >
                                     <div className="pt-4">
-                                        <div className="bg-white/85 dark:bg-neutral-900/60 rounded-[24px] px-6 py-4">
-                                            <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed text-justify hyphens-auto">
+                                        <div className="paper-inset px-4 py-4">
+                                            <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                                                 {pub.abstract}
                                             </p>
                                         </div>
@@ -315,7 +317,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     className="overflow-hidden"
                                 >
                                     <div className="pt-4">
-                                        <div className="relative bg-white/85 dark:bg-neutral-900/60 rounded-[24px] px-6 py-4 pr-12">
+                                        <div className="relative paper-inset px-4 py-4 pr-12">
                                             <pre className="text-xs text-neutral-600 dark:text-neutral-400 overflow-x-auto whitespace-pre-wrap font-mono">
                                                 {pub.bibtex}
                                             </pre>
@@ -371,13 +373,14 @@ export default function PublicationsList({ config, publications, embedded = fals
             >
                 <div className="flex flex-col sm:flex-row gap-3 mb-4">
                     <div className="relative flex-grow">
-                        <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
+                        <MagnifyingGlassIcon aria-hidden="true" className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
                         <input
                             type="text"
+                            aria-label={messages.publications.searchPlaceholder}
                             placeholder={messages.publications.searchPlaceholder}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-11 pr-5 py-2.5 rounded-full bg-neutral-100 dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors duration-200"
+                            className="w-full pl-11 pr-5 py-2.5 rounded-md border border-neutral-300 bg-background focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors duration-200"
                         />
                     </div>
                     {showYearFilter && (
@@ -560,7 +563,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 >
                                     {section.label}
                                 </motion.h2>
-                                <div className="flex flex-col gap-5">
+                                <div className="publication-list" role="list">
                                     <AnimatePresence mode="popLayout" initial={false}>
                                         {section.items.map(pub => renderPaperCard(pub))}
                                     </AnimatePresence>

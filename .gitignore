@@ -42,3 +42,6 @@ next-env.d.ts
 
 # wrangler
 .wrangler
+
+# Local-only third-party source documents (not for redistribution)
+/docs/design-references/
