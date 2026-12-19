@@ -27,10 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: config.author.name,
     icons: {
       icon: [
-        { url: config.site.favicon, type: 'image/svg+xml' },
-        { url: '/favicon.ico', sizes: 'any' },
+        { url: config.site.favicon + "?v=2", type: 'image/svg+xml' },
+        { url: '/favicon.ico?v=2', sizes: 'any' },
       ],
-      apple: '/apple-touch-icon.png',
+      apple: '/apple-touch-icon.png?v=2',
     },
     openGraph: {
       type: 'website',
