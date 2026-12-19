@@ -62,6 +62,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           <div className="lg:sticky lg:top-[116px]">
             <Profile
               author={data.author}
+              googleScholar={data.social.google_scholar}
               timeline={data.timeline}
             />
           </div>

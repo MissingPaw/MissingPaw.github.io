@@ -14,10 +14,11 @@ export interface TimelineItem {
 
 interface ProfileProps {
     author: SiteConfig['author'];
+    googleScholar?: SiteConfig['social']['google_scholar'];
     timeline?: TimelineItem[];
 }
 
-export default function Profile({ author, timeline }: ProfileProps) {
+export default function Profile({ author, googleScholar, timeline }: ProfileProps) {
     const messages = useMessages();
     const hasTimeline = Boolean(timeline && timeline.length > 0);
 
@@ -56,6 +57,11 @@ export default function Profile({ author, timeline }: ProfileProps) {
                 <p className="text-[13px] xl:text-sm text-neutral-600 dark:text-neutral-400 leading-snug">
                     {author.institution}
                 </p>
+                {googleScholar && (
+                    <a className="editorial-link mt-2 inline-block text-sm" href={googleScholar}>
+                        Google Scholar
+                    </a>
+                )}
             </div>
 
             {/* Unified Chronological Education & Experience Timeline */}

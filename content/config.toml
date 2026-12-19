@@ -12,6 +12,7 @@ institution = "Shanghai University of Finance and Economics"
 avatar = "/bio.jpg"
 
 [social]
+google_scholar = "https://scholar.google.com/citations?user=RXcnDbEAAAAJ&hl=en"
 
 [features]
 enable_likes = false
