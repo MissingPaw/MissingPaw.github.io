@@ -14,13 +14,17 @@ export interface TimelineItem {
 
 interface ProfileProps {
     author: SiteConfig['author'];
-    googleScholar?: SiteConfig['social']['google_scholar'];
+    social: Pick<SiteConfig['social'], 'google_scholar' | 'orcid'>;
     timeline?: TimelineItem[];
 }
 
-export default function Profile({ author, googleScholar, timeline }: ProfileProps) {
+export default function Profile({ author, social, timeline }: ProfileProps) {
     const messages = useMessages();
     const hasTimeline = Boolean(timeline && timeline.length > 0);
+    const academicLinks = [
+        { href: social.google_scholar, label: 'Google Scholar', icon: '/academic-links/google-scholar.webp' },
+        { href: social.orcid, label: 'ORCID', icon: '/academic-links/orcid.svg' },
+    ].filter(({ href }) => Boolean(href));
 
     return (
         <motion.div
@@ -57,10 +61,15 @@ export default function Profile({ author, googleScholar, timeline }: ProfileProp
                 <p className="text-[13px] xl:text-sm text-neutral-600 dark:text-neutral-400 leading-snug">
                     {author.institution}
                 </p>
-                {googleScholar && (
-                    <a className="editorial-link mt-2 inline-block text-sm" href={googleScholar}>
-                        Google Scholar
-                    </a>
+                {academicLinks.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                        {academicLinks.map(({ href, label, icon }) => (
+                            <a key={label} className="editorial-link inline-flex min-h-6 items-center gap-1.5 whitespace-nowrap text-sm" href={href}>
+                                <Image src={icon} alt="" width={16} height={16} className="shrink-0" unoptimized />
+                                {label}
+                            </a>
+                        ))}
+                    </div>
                 )}
             </div>
 
